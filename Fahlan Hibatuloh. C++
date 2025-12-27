@@ -1,0 +1,42 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int A[12] = {60, 80, 55, 90, 75, 40, 50, 85, 70, 65, 45, 55};
+    int B[12], C[12];
+    int jumlah = 0;
+    float rata;
+    int j = 0, k = 0;
+
+    // Menghitung jumlah dan rata-rata
+    for (int i = 0; i < 12; i++) {
+        jumlah += A[i];
+    }
+    rata = jumlah / 12.0;
+
+    // Memisahkan nilai ke array B dan C
+    for (int i = 0; i < 12; i++) {
+        if (A[i] >= rata) {
+            B[j] = A[i];
+            j++;
+        } else {
+            C[k] = A[i];
+            k++;
+        }
+    }
+
+    // Output
+    cout << "Rata-rata nilai = " << rata << endl;
+
+    cout << "Nilai >= rata-rata (Array B): ";
+    for (int i = 0; i < j; i++) {
+        cout << B[i] << " ";
+    }
+
+    cout << endl << "Nilai < rata-rata (Array C): ";
+    for (int i = 0; i < k; i++) {
+        cout << C[i] << " ";
+    }
+
+    return 0;
+}
